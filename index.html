@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#751d2a">
+  <meta name="description" content="Morrow makes considered everyday pieces with a point of view. Discover the new edit.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%23d5f06a'/%3E%3Cpath d='M9 29V11h4l7 9 7-9h4v18h-5V19l-6 8-6-8v10z' fill='%23751d2a'/%3E%3C/svg%3E">
+  <title>Morrow — Dress for your own plot</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --wine: #751d2a;
+      --bone: #f2eee6;
+      --acid: #d5f06a;
+      --body: Arial, Helvetica, sans-serif;
+      --display: Georgia, "Times New Roman", serif;
+      --content: 1320px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 82px; }
+    body { margin: 0; color: var(--wine); background: var(--bone); font-family: var(--body); -webkit-font-smoothing: antialiased; }
+    body.locked { overflow: hidden; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    button { color: inherit; }
+    :focus-visible { outline: 3px solid var(--acid); outline-offset: 4px; }
+    ::selection { color: var(--wine); background: var(--acid); }
+    .reading-progress { position: fixed; z-index: 90; top: 0; left: 0; width: 100%; height: 2px; transform: scaleX(var(--read-progress, 0)); transform-origin: left; background: var(--acid); pointer-events: none; }
+    .wrap { width: min(var(--content), calc(100% - 80px)); margin-inline: auto; }
+    .announcement { min-height: 32px; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 7px 16px; color: var(--wine); background: var(--acid); font-size: 10px; letter-spacing: .105em; text-align: center; text-transform: uppercase; }
+    .announcement strong { font-weight: 800; }
+    .masthead { position: absolute; z-index: 10; top: 32px; right: 0; left: 0; color: var(--bone); }
+    .nav { height: 82px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 30px; border-bottom: 1px solid rgb(242 238 230 / 25%); }
+    .wordmark { width: max-content; display: inline-flex; align-items: center; gap: 11px; font-size: 19px; font-weight: 800; letter-spacing: .17em; }
+    .brand-seal { width: 28px; height: 28px; display: grid; place-items: center; border: 1px solid rgb(242 238 230 / 70%); border-radius: 50%; font-family: var(--display); font-size: 16px; font-weight: 400; letter-spacing: 0; }
+    .nav-links { display: flex; align-items: center; justify-content: center; gap: 33px; font-size: 11px; }
+    .nav-links a, .footer-links a { transition: opacity .2s ease; }
+    .nav-links a { position: relative; }
+    .nav-links a::after { position: absolute; right: 0; bottom: -7px; left: 0; height: 1px; background: var(--acid); content: ""; transform: scaleX(0); transform-origin: left; transition: transform .25s ease; }
+    .nav-links a:hover::after, .nav-links a:focus-visible::after { transform: scaleX(1); }
+    .nav-links a:hover, .footer-links a:hover { opacity: .65; }
+    .nav-actions { display: flex; justify-content: flex-end; align-items: center; gap: 12px; }
+    .bag-button { min-height: 42px; display: inline-flex; align-items: center; gap: 9px; padding: 0 13px; border: 1px solid rgb(242 238 230 / 48%); border-radius: 999px; color: var(--bone); background: transparent; cursor: pointer; font-size: 11px; transition: color .2s ease, background .2s ease; }
+    .bag-button:hover { color: var(--wine); background: var(--bone); }
+    .bag-button[data-magnetic] { transform: translate3d(var(--mag-x, 0px), var(--mag-y, 0px), 0); }
+    .bag-count { min-width: 19px; height: 19px; display: inline-grid; place-items: center; border-radius: 50%; color: var(--wine); background: var(--acid); font-size: 9px; font-weight: 800; }
+    .menu-toggle { display: none; width: 42px; height: 42px; place-items: center; border: 1px solid rgb(242 238 230 / 48%); border-radius: 50%; color: var(--bone); background: transparent; cursor: pointer; }
+    .hero { position: relative; min-height: clamp(650px, calc(100svh - 32px), 860px); display: grid; align-items: center; overflow: hidden; color: var(--bone); background: var(--wine); isolation: isolate; }
+    .hero-photo { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 37%; transform: scale(1.025) translate3d(var(--hero-x, 0px), var(--hero-y, 0px), 0); will-change: transform; }
+    .hero::before { position: absolute; z-index: -1; inset: 0; background: radial-gradient(440px circle at var(--spot-x, 75%) var(--spot-y, 42%), rgb(213 240 106 / 12%), transparent 72%); content: ""; pointer-events: none; }
+    .hero::after { position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, var(--wine) 0%, rgb(117 29 42 / 93%) 28%, rgb(117 29 42 / 64%) 48%, rgb(117 29 42 / 4%) 81%), linear-gradient(0deg, rgb(117 29 42 / 42%), transparent 40%); content: ""; }
+    .hero-inner { width: min(var(--content), calc(100% - 80px)); min-height: inherit; display: flex; flex-direction: column; justify-content: center; margin-inline: auto; padding-top: 62px; padding-bottom: 54px; }
+    .hero-copy { width: min(730px, 67%); position: relative; z-index: 1; transform: translate3d(var(--copy-x, 0px), var(--copy-y, 0px), 0); will-change: transform; }
+    .eyebrow { display: flex; align-items: center; gap: 11px; font-size: 10px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    .eyebrow-mark { width: 25px; height: 1px; background: var(--acid); }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { margin: 24px 0 20px; font: 400 clamp(68px, 9.1vw, 132px)/.82 var(--display); letter-spacing: -.075em; }
+    h1 span { display: block; }
+    h1 .outline { color: transparent; -webkit-text-stroke: 1.1px var(--bone); font-style: italic; }
+    .hero-description { max-width: 370px; margin: 28px 0 25px; color: rgb(242 238 230 / 84%); font-size: 14px; line-height: 1.65; }
+    .button { min-height: 51px; display: inline-flex; align-items: center; justify-content: center; gap: 13px; padding: 0 21px; border: 0; border-radius: 2px; color: var(--wine); background: var(--acid); font-size: 10px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; cursor: pointer; transition: transform .22s ease, background .22s ease, box-shadow .22s ease; }
+    .button:hover { transform: translateY(-2px); background: #e1f794; box-shadow: 0 10px 28px rgb(0 0 0 / 15%); }
+    .button[data-magnetic] { transform: translate3d(var(--mag-x, 0px), var(--mag-y, 0px), 0); }
+    .button[data-magnetic]:hover { transform: translate3d(var(--mag-x, 0px), calc(var(--mag-y, 0px) - 2px), 0); }
+    .button svg { width: 15px; height: 15px; }
+    .hero-note { display: flex; align-items: center; gap: 12px; margin-top: 21px; color: rgb(242 238 230 / 70%); font-size: 10px; }
+    .hero-note::before { width: 7px; height: 7px; border-radius: 50%; background: var(--acid); content: ""; }
+    .hero-index { position: absolute; right: max(40px, calc((100vw - var(--content)) / 2)); bottom: 42px; display: flex; align-items: center; gap: 11px; color: var(--bone); font-size: 10px; letter-spacing: .1em; }
+    .hero-index::before { width: 46px; height: 1px; background: var(--acid); content: ""; }
+    .hero .eyebrow { animation: rise .7s .08s both; }
+    .hero h1 span:nth-child(1) { animation: rise .75s .15s both; }
+    .hero h1 span:nth-child(2) { animation: rise .75s .25s both; }
+    .hero h1 span:nth-child(3) { animation: rise .75s .35s both; }
+    .hero-description { animation: rise .75s .43s both; }
+    .hero-copy > .button { animation: rise .75s .5s both; }
+    .hero-note { animation: rise .75s .58s both; }
+    .side-caption { position: absolute; top: 48%; right: 26px; writing-mode: vertical-rl; color: rgb(242 238 230 / 72%); font-size: 8px; letter-spacing: .17em; text-transform: uppercase; }
+    .scroll-cue { position: absolute; bottom: 40px; left: max(40px, calc((100vw - var(--content)) / 2)); display: flex; align-items: center; gap: 9px; color: rgb(242 238 230 / 75%); font-size: 9px; letter-spacing: .14em; text-transform: uppercase; }
+    .scroll-cue span { width: 26px; height: 1px; background: var(--acid); }
+    .ticker { overflow: hidden; color: var(--wine); background: var(--acid); }
+    .ticker-track { width: max-content; display: flex; align-items: center; gap: 34px; padding: 13px 0; animation: marquee 27s linear infinite; }
+    .ticker span { display: inline-flex; align-items: center; gap: 34px; font: 400 13px var(--display); letter-spacing: .01em; white-space: nowrap; }
+    .ticker span::after { color: var(--wine); content: "✳"; font: 10px var(--body); }
+    .section { padding: 104px 0; }
+    .section-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 30px; margin-bottom: 35px; }
+    .section-label { display: flex; align-items: center; gap: 10px; margin-bottom: 13px; font-size: 9px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    .section-label::before { width: 21px; height: 1px; background: var(--wine); content: ""; }
+    h2 { margin-bottom: 0; font: 400 clamp(42px, 5.6vw, 76px)/.93 var(--display); letter-spacing: -.065em; }
+    .section-intro { max-width: 350px; margin: 0 0 3px; color: rgb(117 29 42 / 76%); font-size: 12px; line-height: 1.7; }
+    .collection { padding-top: 92px; }
+    .collection .section-top { margin-bottom: 32px; }
+    .collection-actions { display: flex; align-items: center; gap: 12px; }
+    .text-link { display: inline-flex; align-items: center; gap: 9px; padding-bottom: 5px; border-bottom: 1px solid var(--wine); font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    .product-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 15px; }
+    .product-card { min-width: 0; }
+    .product-image-wrap { position: relative; overflow: hidden; aspect-ratio: .77; background: rgb(117 29 42 / 9%); transform: perspective(1000px) rotateX(var(--tilt-y, 0deg)) rotateY(var(--tilt-x, 0deg)); transform-style: preserve-3d; transition: transform .08s linear; will-change: transform; }
+    .product-image-wrap::after { position: absolute; z-index: 1; inset: 0; background: radial-gradient(280px circle at var(--photo-x, 50%) var(--photo-y, 50%), rgb(242 238 230 / 20%), transparent 66%); content: ""; opacity: 0; pointer-events: none; transition: opacity .2s ease; }
+    .product-card:hover .product-image-wrap::after { opacity: 1; }
+    .product-image { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.75,.2,1); }
+    .product-card:hover .product-image { transform: scale(1.045); }
+    .product-badge { position: absolute; top: 11px; left: 11px; padding: 7px 9px; color: var(--wine); background: var(--acid); font-size: 8px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    .quick-add { position: absolute; right: 10px; bottom: 10px; left: 10px; min-height: 42px; display: flex; align-items: center; justify-content: space-between; padding: 0 13px; border: 0; color: var(--wine); background: var(--bone); font-size: 9px; font-weight: 800; letter-spacing: .09em; text-align: left; text-transform: uppercase; cursor: pointer; opacity: 0; transform: translateY(8px); transition: opacity .2s ease, transform .2s ease, background .2s ease; }
+    .product-card:hover .quick-add, .quick-add:focus-visible { opacity: 1; transform: translateY(0); }
+    .quick-add:hover { background: var(--acid); }
+    .product-meta { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding-top: 12px; }
+    .product-name { margin: 0 0 5px; font: 400 19px var(--display); letter-spacing: -.02em; }
+    .product-detail { margin: 0; color: rgb(117 29 42 / 67%); font-size: 9px; letter-spacing: .04em; }
+    .product-price { padding-top: 2px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+    .image-credit { margin: 18px 0 0; color: rgb(117 29 42 / 59%); font-size: 9px; text-align: right; }
+    .image-credit a { text-decoration: underline; text-underline-offset: 3px; }
+    .manifesto { display: grid; grid-template-columns: 1.05fr .95fr; min-height: 570px; color: var(--bone); background: var(--wine); }
+    .manifesto-image { min-height: 500px; overflow: hidden; }
+    .manifesto-image img { width: 100%; height: 100%; object-fit: cover; object-position: 55% 35%; transform: scale(1.07) translateY(var(--story-shift, 0px)); will-change: transform; }
+    .manifesto-copy { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 70px clamp(35px, 7vw, 104px); }
+    .manifesto .section-label::before { background: var(--acid); }
+    .manifesto h2 { max-width: 590px; font-size: clamp(47px, 5.3vw, 74px); }
+    .manifesto-copy p { max-width: 390px; margin: 23px 0 27px; color: rgb(242 238 230 / 82%); font-size: 12px; line-height: 1.8; }
+    .manifesto-copy .text-link { color: var(--bone); border-color: var(--acid); }
+    .promise { padding: 85px 0 97px; }
+    .promise-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 30px; margin-bottom: 34px; }
+    .promise-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid rgb(117 29 42 / 32%); border-bottom: 1px solid rgb(117 29 42 / 32%); }
+    .promise-card { min-height: 190px; padding: 25px 28px 26px 0; transition: transform .25s ease; }
+    .promise-card:hover { transform: translateY(-4px); }
+    .promise-card + .promise-card { padding-left: 26px; border-left: 1px solid rgb(117 29 42 / 24%); }
+    .promise-number { display: block; margin-bottom: 25px; color: rgb(117 29 42 / 56%); font: italic 14px var(--display); }
+    .promise-card h3 { margin: 0 0 8px; font: 400 23px var(--display); }
+    .promise-card p { max-width: 260px; margin: 0; color: rgb(117 29 42 / 74%); font-size: 11px; line-height: 1.65; }
+    .closing { position: relative; overflow: hidden; padding: 84px 0; color: var(--bone); background: var(--wine); }
+    .closing::before, .closing::after { position: absolute; width: 350px; height: 350px; border: 1px solid rgb(242 238 230 / 14%); border-radius: 50%; content: ""; pointer-events: none; }
+    .closing::before { top: -240px; right: 11%; box-shadow: 0 0 0 28px rgb(242 238 230 / 5%), 0 0 0 58px rgb(242 238 230 / 4%), 0 0 0 88px rgb(242 238 230 / 3%); }
+    .closing::after { right: -260px; bottom: -275px; }
+    .closing-inner { position: relative; z-index: 1; display: flex; align-items: flex-end; justify-content: space-between; gap: 28px; }
+    .closing h2 { max-width: 780px; font-size: clamp(50px, 7vw, 96px); }
+    .closing p { max-width: 400px; margin: 18px 0 0; color: rgb(242 238 230 / 78%); font-size: 12px; line-height: 1.7; }
+    .closing .button { flex: 0 0 auto; }
+    .footer { padding: 43px 0 22px; color: var(--bone); background: var(--wine); }
+    .footer-main { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 30px; padding-bottom: 40px; }
+    .footer .wordmark { font-size: 17px; }
+    .footer-note { max-width: 230px; margin: 13px 0 0; color: rgb(242 238 230 / 70%); font-size: 10px; line-height: 1.6; }
+    .footer-heading { margin: 0 0 14px; color: var(--acid); font-size: 9px; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
+    .footer-links { display: grid; justify-items: start; gap: 10px; font-size: 10px; }
+    .footer-bottom { display: flex; justify-content: space-between; gap: 20px; padding-top: 17px; border-top: 1px solid rgb(242 238 230 / 26%); color: rgb(242 238 230 / 67%); font-size: 9px; }
+    .footer-bottom p { margin: 0; }
+    .reveal { opacity: 1; transform: none; transition: opacity .65s ease, transform .65s cubic-bezier(.2,.75,.2,1); }
+    .reveal.pending { opacity: 0; transform: translateY(18px); transition: none; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .product-card.reveal:nth-child(2) { transition-delay: .06s; }
+    .product-card.reveal:nth-child(3) { transition-delay: .12s; }
+    .product-card.reveal:nth-child(4) { transition-delay: .18s; }
+    .dialog-backdrop { position: fixed; z-index: 40; inset: 0; display: grid; place-items: center; padding: 20px; background: rgb(36 5 10 / 68%); opacity: 0; visibility: hidden; transition: opacity .2s ease, visibility .2s ease; }
+    .dialog-backdrop.open { opacity: 1; visibility: visible; }
+    .dialog { width: min(460px, 100%); max-height: min(88svh, 720px); overflow: auto; padding: 28px; color: var(--wine); background: var(--bone); transform: translateY(12px); transition: transform .2s ease; }
+    .dialog-backdrop.open .dialog { transform: translateY(0); }
+    .dialog-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+    .dialog-kicker { margin: 0 0 7px; font-size: 9px; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
+    .dialog h2 { font-size: 34px; }
+    .dialog-close { width: 36px; height: 36px; flex: 0 0 auto; display: grid; place-items: center; border: 1px solid rgb(117 29 42 / 35%); border-radius: 50%; background: transparent; font-size: 20px; cursor: pointer; }
+    .dialog-product { display: flex; align-items: center; gap: 15px; margin: 23px 0; padding-bottom: 20px; border-bottom: 1px solid rgb(117 29 42 / 25%); }
+    .dialog-product img { width: 67px; height: 82px; object-fit: cover; }
+    .dialog-product strong { display: block; margin-bottom: 6px; font: 400 20px var(--display); }
+    .dialog-product span { font-size: 11px; }
+    .size-label { display: block; margin-bottom: 10px; font-size: 9px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    .size-options { display: flex; gap: 8px; margin-bottom: 20px; }
+    .size-option { min-width: 44px; height: 42px; padding: 0 8px; border: 1px solid rgb(117 29 42 / 35%); color: var(--wine); background: transparent; font-size: 10px; cursor: pointer; }
+    .size-option[aria-pressed="true"] { color: var(--bone); background: var(--wine); }
+    .dialog .button { width: 100%; }
+    .dialog-hint { min-height: 17px; margin: 10px 0 0; color: var(--wine); font-size: 10px; }
+    .cart-backdrop { position: fixed; z-index: 50; inset: 0; background: rgb(36 5 10 / 60%); opacity: 0; visibility: hidden; transition: opacity .2s ease, visibility .2s ease; }
+    .cart-backdrop.open { opacity: 1; visibility: visible; }
+    .cart-panel { position: absolute; top: 0; right: 0; bottom: 0; width: min(440px, 100%); display: flex; flex-direction: column; padding: 26px; color: var(--wine); background: var(--bone); transform: translateX(100%); transition: transform .28s cubic-bezier(.2,.75,.2,1); }
+    .cart-backdrop.open .cart-panel { transform: translateX(0); }
+    .cart-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 18px; border-bottom: 1px solid rgb(117 29 42 / 30%); }
+    .cart-head h2 { margin: 0; font-size: 31px; }
+    .cart-items { flex: 1; overflow: auto; }
+    .cart-empty { margin: auto; color: rgb(117 29 42 / 75%); font: italic 22px var(--display); text-align: center; }
+    .cart-item { display: grid; grid-template-columns: 64px 1fr auto; gap: 13px; align-items: center; padding: 16px 0; border-bottom: 1px solid rgb(117 29 42 / 20%); }
+    .cart-item img { width: 64px; height: 77px; object-fit: cover; }
+    .cart-item strong { display: block; margin-bottom: 5px; font: 400 17px var(--display); }
+    .cart-item small { color: rgb(117 29 42 / 72%); font-size: 9px; }
+    .cart-item-price { font-size: 10px; font-weight: 700; }
+    .remove-item { margin-top: 7px; padding: 0; border: 0; border-bottom: 1px solid currentColor; color: var(--wine); background: none; font-size: 9px; cursor: pointer; }
+    .cart-summary { padding-top: 18px; border-top: 1px solid rgb(117 29 42 / 30%); }
+    .shipping-note { margin: 0 0 13px; font-size: 10px; line-height: 1.5; }
+    .shipping-track { height: 4px; margin: 0 0 16px; background: rgb(117 29 42 / 15%); }
+    .shipping-progress { width: 0; height: 100%; background: var(--acid); transition: width .2s ease; }
+    .subtotal { display: flex; justify-content: space-between; margin-bottom: 17px; font-size: 12px; font-weight: 800; }
+    .cart-summary .button { width: 100%; }
+    .cart-disclaimer { margin: 11px 0 0; color: rgb(117 29 42 / 69%); font-size: 9px; line-height: 1.5; text-align: center; }
+    .toast { position: fixed; z-index: 60; right: 22px; bottom: 22px; max-width: min(360px, calc(100% - 44px)); padding: 14px 18px; color: var(--wine); background: var(--acid); box-shadow: 0 12px 35px rgb(36 5 10 / 18%); font-size: 11px; line-height: 1.5; opacity: 0; visibility: hidden; transform: translateY(9px); transition: opacity .2s ease, transform .2s ease, visibility .2s ease; }
+    .toast.show { opacity: 1; visibility: visible; transform: translateY(0); }
+    @keyframes marquee { to { transform: translateX(-50%); } }
+    @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+    @media (max-width: 950px) {
+      .wrap, .hero-inner { width: calc(100% - 56px); }
+      .nav-links { gap: 20px; }
+      .hero-copy { width: min(650px, 72%); }
+      h1 { font-size: clamp(65px, 10vw, 102px); }
+      .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 14px; }
+      .quick-add { opacity: 1; transform: none; }
+      .manifesto { grid-template-columns: 1fr 1fr; }
+      .manifesto-copy { padding: 55px 36px; }
+    }
+    @media (max-width: 680px) {
+      .wrap, .hero-inner { width: calc(100% - 40px); }
+      .announcement { min-height: 30px; font-size: 8px; letter-spacing: .08em; }
+      .masthead { top: 30px; }
+      .nav { height: 70px; grid-template-columns: 1fr auto; gap: 12px; }
+      .wordmark { gap: 8px; font-size: 16px; letter-spacing: .13em; }
+      .brand-seal { width: 25px; height: 25px; }
+      .nav-links { position: absolute; top: 70px; right: 0; left: 0; display: none; align-items: stretch; gap: 0; padding: 7px 20px 14px; border-bottom: 1px solid rgb(242 238 230 / 24%); background: var(--wine); }
+      .nav-links.open { display: grid; }
+      .nav-links a { padding: 14px 0; border-bottom: 1px solid rgb(242 238 230 / 16%); }
+      .menu-toggle { display: grid; }
+      .nav-actions { gap: 8px; }
+      .bag-button { min-height: 39px; padding: 0 10px; font-size: 10px; }
+      .hero { min-height: max(690px, calc(100svh - 30px)); align-items: end; }
+      .hero-photo { object-position: 59% 38%; }
+      .hero::after { background: linear-gradient(0deg, var(--wine) 0%, rgb(117 29 42 / 96%) 18%, rgb(117 29 42 / 55%) 54%, rgb(117 29 42 / 10%) 100%); }
+      .hero-inner { justify-content: flex-end; padding-top: 145px; padding-bottom: 120px; }
+      .hero-copy { width: min(100%, 470px); }
+      .eyebrow { font-size: 8px; letter-spacing: .13em; }
+      h1 { margin: 20px 0 15px; font-size: clamp(62px, 15vw, 96px); }
+      .hero-description { max-width: 330px; margin: 20px 0; font-size: 12px; }
+      .hero-note { margin-top: 16px; font-size: 9px; }
+      .hero-index { right: 20px; bottom: 27px; font-size: 8px; }
+      .scroll-cue { bottom: 27px; left: 20px; font-size: 8px; }
+      .side-caption { right: 12px; top: 35%; font-size: 7px; }
+      .ticker-track { gap: 24px; padding: 11px 0; }
+      .ticker span { gap: 24px; font-size: 12px; }
+      .section { padding: 72px 0; }
+      .section-top, .promise-head { display: block; margin-bottom: 25px; }
+      .section-top h2 { max-width: 500px; }
+      .section-intro { max-width: 450px; margin-top: 16px; font-size: 11px; }
+      .collection { padding-top: 70px; }
+      .collection .section-top { display: block; }
+      .collection-actions { display: grid; justify-items: start; gap: 14px; margin-top: 17px; }
+      h2 { font-size: clamp(42px, 11vw, 58px); }
+      .product-grid { gap: 23px 10px; }
+      .product-image-wrap { aspect-ratio: .72; }
+      .product-badge { top: 7px; left: 7px; padding: 6px 7px; font-size: 7px; }
+      .quick-add { right: 6px; bottom: 6px; left: 6px; min-height: 36px; padding: 0 9px; font-size: 8px; }
+      .product-meta { gap: 5px; padding-top: 9px; }
+      .product-name { font-size: 16px; }
+      .product-detail { font-size: 8px; line-height: 1.4; }
+      .product-price { font-size: 10px; }
+      .image-credit { font-size: 8px; }
+      .manifesto { grid-template-columns: 1fr; }
+      .manifesto-image { min-height: 0; aspect-ratio: .95; }
+      .manifesto-copy { padding: 50px 22px 56px; }
+      .manifesto h2 { font-size: clamp(50px, 12vw, 67px); }
+      .promise { padding: 69px 0 76px; }
+      .promise-head .section-intro { margin-top: 14px; }
+      .promise-grid { grid-template-columns: 1fr; }
+      .promise-card { min-height: 0; padding: 22px 0 24px; }
+      .promise-card + .promise-card { padding-left: 0; border-top: 1px solid rgb(117 29 42 / 24%); border-left: 0; }
+      .promise-number { margin-bottom: 13px; }
+      .closing { padding: 67px 0; }
+      .closing-inner { display: block; }
+      .closing h2 { font-size: clamp(51px, 13vw, 75px); }
+      .closing .button { margin-top: 24px; }
+      .footer { padding-top: 35px; }
+      .footer-main { grid-template-columns: 1fr 1fr; gap: 28px 20px; padding-bottom: 30px; }
+      .footer-main > div:first-child { grid-column: 1 / -1; }
+      .footer-bottom { flex-wrap: wrap; font-size: 8px; }
+      .dialog { padding: 22px; }
+      .cart-panel { padding: 20px; }
+    }
+    @media (max-width: 390px) {
+      .wrap, .hero-inner { width: calc(100% - 32px); }
+      .nav { gap: 6px; }
+      .wordmark { font-size: 14px; }
+      .nav-actions { gap: 6px; }
+      .bag-button { gap: 6px; padding: 0 8px; }
+      .hero { min-height: max(670px, calc(100svh - 30px)); }
+      h1 { font-size: clamp(59px, 15vw, 74px); }
+      .section-label { font-size: 8px; }
+      .product-name { font-size: 15px; }
+      .size-options { gap: 6px; }
+      .size-option { min-width: 40px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1 !important; transform: none !important; }
+      .product-card:hover .product-image,
+      .product-card:hover .product-image-wrap,
+      .promise-card:hover,
+      .button:hover { transform: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
+  <div class="announcement"><strong>Complimentary shipping</strong> on orders over $150 <span aria-hidden="true">→</span></div>
+  <header class="masthead">
+    <div class="wrap nav">
+      <a class="wordmark" href="#top" aria-label="Morrow home"><span class="brand-seal" aria-hidden="true">M</span> MORROW</a>
+      <nav class="nav-links" id="siteNav" aria-label="Main navigation">
+        <a href="#collection">The new edit</a><a href="#story">Our point of view</a><a href="#details">Good to know</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="bag-button" type="button" data-open-cart data-magnetic aria-label="Open shopping bag, 0 items">Bag <span class="bag-count" aria-live="polite">0</span></button>
+        <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main id="top">
+    <section class="hero" aria-labelledby="heroTitle">
+      <img class="hero-photo" src="assets/hero-campaign.png" alt="Model wearing Morrow's sculptural ivory trench against an oxblood studio backdrop" fetchpriority="high">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span> The new season, in good shape</div>
+          <h1 id="heroTitle"><span>Dress for</span><span class="outline">your own</span><span>plot.</span></h1>
+          <p class="hero-description">A wardrobe with a point of view. Considered pieces for wherever your day takes a turn.</p>
+          <a class="button" data-magnetic href="#collection">Shop the new edit <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+          <div class="hero-note">Small runs. Made to be worn on repeat.</div>
+        </div>
+      </div>
+      <div class="side-caption">Morrow Studio · Spring / Summer 26</div>
+      <div class="scroll-cue"><span aria-hidden="true"></span> Keep looking</div>
+      <div class="hero-index">01 <span aria-hidden="true">/</span> 04</div>
+    </section>
+    <div class="ticker" aria-label="Morrow values">
+      <div class="ticker-track" aria-hidden="true"><span>Small-batch by design</span><span>Natural fibres, better feel</span><span>Made for the repeat wear</span><span>Shipping on us over $150</span><span>Small-batch by design</span><span>Natural fibres, better feel</span><span>Made for the repeat wear</span><span>Shipping on us over $150</span></div>
+    </div>
+    <section class="section collection wrap" id="collection" aria-labelledby="collectionTitle">
+      <div class="section-top reveal">
+        <div><div class="section-label">The considered edit · 01</div><h2 id="collectionTitle">Good things<br>come around.</h2></div>
+        <div class="collection-actions"><p class="section-intro">The pieces you reach for first, and keep reaching for. Meet your new everyday cast.</p><a class="text-link" href="#details">Why Morrow <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <div class="product-grid">
+        <article class="product-card reveal" data-product data-name="The Long Game Trench" data-price="268" data-image="assets/hero-campaign.png">
+          <div class="product-image-wrap"><img class="product-image" src="assets/hero-campaign.png" alt="Ivory wrap trench coat with a sculptural lapel" loading="lazy"><span class="product-badge">Morrow original</span><button class="quick-add" type="button" data-choose-size>Choose a size <span aria-hidden="true">+</span></button></div>
+          <div class="product-meta"><div><h3 class="product-name">The Long Game Trench</h3><p class="product-detail">Organic cotton · Oat</p></div><span class="product-price">$268</span></div>
+        </article>
+        <article class="product-card reveal" data-product data-name="A Little Structure Jean" data-price="148" data-image="assets/look-02.jpg">
+          <div class="product-image-wrap"><img class="product-image" src="assets/look-02.jpg" alt="Relaxed dark denim with embroidered details" loading="lazy"><button class="quick-add" type="button" data-choose-size>Choose a size <span aria-hidden="true">+</span></button></div>
+          <div class="product-meta"><div><h3 class="product-name">A Little Structure Jean</h3><p class="product-detail">Recycled denim · Indigo</p></div><span class="product-price">$148</span></div>
+        </article>
+        <article class="product-card reveal" data-product data-name="The Sunday Shirt" data-price="92" data-image="assets/look-03.jpg">
+          <div class="product-image-wrap"><img class="product-image" src="assets/look-03.jpg" alt="Soft cotton essentials laid out together" loading="lazy"><span class="product-badge">Back in stock</span><button class="quick-add" type="button" data-choose-size>Choose a size <span aria-hidden="true">+</span></button></div>
+          <div class="product-meta"><div><h3 class="product-name">The Sunday Shirt</h3><p class="product-detail">Organic cotton · Chalk</p></div><span class="product-price">$92</span></div>
+        </article>
+        <article class="product-card reveal" data-product data-name="The Long Weekend Coat" data-price="238" data-image="assets/look-04.jpg">
+          <div class="product-image-wrap"><img class="product-image" src="assets/look-04.jpg" alt="Deep wine outerwear styled for a city day" loading="lazy"><button class="quick-add" type="button" data-choose-size>Choose a size <span aria-hidden="true">+</span></button></div>
+          <div class="product-meta"><div><h3 class="product-name">The Long Weekend Coat</h3><p class="product-detail">Recycled wool · Oxblood</p></div><span class="product-price">$238</span></div>
+        </article>
+      </div>
+      <p class="image-credit">Campaign image created for this concept. Product imagery via <a href="https://unsplash.com" target="_blank" rel="noreferrer">Unsplash</a>.</p>
+    </section>
+    <section class="manifesto" id="story" aria-labelledby="storyTitle">
+      <div class="manifesto-image"><img src="assets/look-01.jpg" alt="A fashion look in a softly structured pale-blue coat" loading="lazy"></div>
+      <div class="manifesto-copy reveal">
+        <div class="section-label">A note from the studio</div>
+        <h2 id="storyTitle">Less, but with a little more feeling.</h2>
+        <p>We make fewer things, more thoughtfully. Each piece begins with how you want to feel in it: at ease, a little bolder, ready to go somewhere unexpected.</p>
+        <p>Good cloth. Useful details. Shapes that leave room for you.</p>
+        <a class="text-link" href="#details">Get to know us <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+    <section class="promise wrap" id="details" aria-labelledby="promiseTitle">
+      <div class="promise-head reveal"><div><div class="section-label">The Morrow standard · 02</div><h2 id="promiseTitle">The small details<br>make the whole thing.</h2></div><p class="section-intro">No big promises. Just good choices, made with care and built into every piece.</p></div>
+      <div class="promise-grid">
+        <article class="promise-card reveal"><span class="promise-number">01 / The cloth</span><h3>Better against your skin.</h3><p>Organic cotton and recycled fibres selected for the way they wear, wash, and live with you.</p></article>
+        <article class="promise-card reveal"><span class="promise-number">02 / The making</span><h3>Small runs, less excess.</h3><p>We make in considered quantities, with trusted partners and room to get the details right.</p></article>
+        <article class="promise-card reveal"><span class="promise-number">03 / The fit</span><h3>Easy to make your own.</h3><p>Thoughtful proportions and useful layers, designed to feel like you from the first wear.</p></article>
+      </div>
+    </section>
+    <section class="closing" aria-labelledby="closingTitle"><div class="wrap closing-inner"><div><div class="section-label">Your next favourite, probably</div><h2 id="closingTitle">Meet the piece<br>you’ll make yours.</h2><p>Find a new favourite in the Spring / Summer edit. Thoughtful things, ready for the real day.</p></div><a class="button" data-magnetic href="#collection">Find your Morrow <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div></section>
+  </main>
+  <footer class="footer"><div class="wrap"><div class="footer-main"><div><a class="wordmark" href="#top"><span class="brand-seal" aria-hidden="true">M</span> MORROW</a><p class="footer-note">Good clothes for the plot you’re already in.</p></div><div><h2 class="footer-heading">Explore</h2><nav class="footer-links" aria-label="Footer navigation"><a href="#collection">The new edit</a><a href="#story">Our point of view</a><a href="#details">The Morrow standard</a></nav></div><div><h2 class="footer-heading">A little note</h2><p class="footer-note">Concept clothing brand · a single-page storefront study. No actual items are for sale.</p></div></div><div class="footer-bottom"><p>© 2026 Morrow Studio · Concept project</p><p>Made with a point of view.</p></div></div></footer>
+
+  <div class="dialog-backdrop" id="sizeDialog" aria-hidden="true"><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="sizeDialogTitle"><div class="dialog-head"><div><p class="dialog-kicker">Make it yours</p><h2 id="sizeDialogTitle">Choose your size.</h2></div><button class="dialog-close" type="button" data-close-dialog aria-label="Close size selector">×</button></div><div class="dialog-product"><img id="dialogImage" src="assets/hero-campaign.png" alt=""><div><strong id="dialogProductName">The Long Game Trench</strong><span id="dialogProductPrice">$268</span></div></div><span class="size-label" id="sizeLabel">Select a size</span><div class="size-options" role="group" aria-labelledby="sizeLabel"><button class="size-option" type="button" aria-pressed="false">XS</button><button class="size-option" type="button" aria-pressed="false">S</button><button class="size-option" type="button" aria-pressed="false">M</button><button class="size-option" type="button" aria-pressed="false">L</button><button class="size-option" type="button" aria-pressed="false">XL</button></div><button class="button" type="button" id="addToBag">Add to bag <span aria-hidden="true">↗</span></button><p class="dialog-hint" id="sizeHint" role="status"></p></section></div>
+  <div class="cart-backdrop" id="cartBackdrop" aria-hidden="true"><aside class="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cartTitle"><div class="cart-head"><h2 id="cartTitle">Your bag <span class="bag-count" id="cartCount">0</span></h2><button class="dialog-close" type="button" data-close-cart aria-label="Close shopping bag">×</button></div><div class="cart-items" id="cartItems" aria-live="polite"><p class="cart-empty">A little room for something good.</p></div><div class="cart-summary"><p class="shipping-note" id="shippingNote">Add your first piece. Shipping is on us over $150.</p><div class="shipping-track" aria-hidden="true"><div class="shipping-progress" id="shippingProgress"></div></div><div class="subtotal"><span>Subtotal</span><span id="cartSubtotal">$0</span></div><button class="button" type="button" id="checkoutButton">Continue to checkout <span aria-hidden="true">↗</span></button><p class="cart-disclaimer">Concept checkout only. No payment or order will be processed.</p></div></aside></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const revealItems = [...document.querySelectorAll('.reveal')];
+    if ('IntersectionObserver' in window && !reduceMotion) {
+      revealItems.forEach(item => item.classList.add('pending'));
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('visible');
+          entry.target.classList.remove('pending');
+          observer.unobserve(entry.target);
+        });
+      }, { threshold: 0.01, rootMargin: '0px 0px -40px 0px' });
+      revealItems.forEach(item => revealObserver.observe(item));
+    } else revealItems.forEach(item => item.classList.add('visible'));
+
+    const menuButton = document.querySelector('.menu-toggle');
+    const siteNav = document.getElementById('siteNav');
+    menuButton.addEventListener('click', () => {
+      const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
+      menuButton.setAttribute('aria-expanded', String(!isOpen));
+      menuButton.setAttribute('aria-label', isOpen ? 'Open menu' : 'Close menu');
+      siteNav.classList.toggle('open', !isOpen);
+    });
+    siteNav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      siteNav.classList.remove('open');
+      menuButton.setAttribute('aria-expanded', 'false');
+      menuButton.setAttribute('aria-label', 'Open menu');
+    }));
+
+    const sizeDialog = document.getElementById('sizeDialog');
+    const sizeClose = sizeDialog.querySelector('[data-close-dialog]');
+    const sizeHint = document.getElementById('sizeHint');
+    const sizeButtons = [...document.querySelectorAll('.size-option')];
+    const bagButton = document.querySelector('[data-open-cart]');
+    const cartBackdrop = document.getElementById('cartBackdrop');
+    const cartClose = cartBackdrop.querySelector('[data-close-cart]');
+    const cartItemsEl = document.getElementById('cartItems');
+    const bagCount = document.querySelector('.bag-count');
+    const cartCount = document.getElementById('cartCount');
+    const subtotalEl = document.getElementById('cartSubtotal');
+    const shippingNote = document.getElementById('shippingNote');
+    const shippingProgress = document.getElementById('shippingProgress');
+    const toast = document.getElementById('toast');
+    let currentProduct = null;
+    let chosenSize = '';
+    let cart = [];
+    let lastFocus = null;
+    let toastTimer = null;
+
+    function showOverlay(overlay, focusTarget, returnFocusTo = document.activeElement) {
+      lastFocus = returnFocusTo;
+      overlay.classList.add('open');
+      overlay.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('locked');
+      focusTarget.focus();
+    }
+    function hideOverlay(overlay) {
+      overlay.classList.remove('open');
+      overlay.setAttribute('aria-hidden', 'true');
+      if (!document.querySelector('.dialog-backdrop.open, .cart-backdrop.open')) document.body.classList.remove('locked');
+      if (lastFocus) lastFocus.focus();
+    }
+    function openSizeDialog(product, trigger) {
+      currentProduct = product;
+      chosenSize = '';
+      sizeButtons.forEach(button => button.setAttribute('aria-pressed', 'false'));
+      document.getElementById('dialogProductName').textContent = product.name;
+      document.getElementById('dialogProductPrice').textContent = `$${product.price}`;
+      document.getElementById('dialogImage').src = product.image;
+      document.getElementById('dialogImage').alt = product.name;
+      sizeHint.textContent = '';
+      showOverlay(sizeDialog, sizeClose, trigger);
+    }
+    document.querySelectorAll('[data-choose-size]').forEach(button => button.addEventListener('click', () => {
+      const card = button.closest('[data-product]');
+      openSizeDialog({ name: card.dataset.name, price: Number(card.dataset.price), image: card.dataset.image }, button);
+    }));
+    sizeButtons.forEach(button => button.addEventListener('click', () => {
+      chosenSize = button.textContent.trim();
+      sizeButtons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+      sizeHint.textContent = `Size ${chosenSize} selected.`;
+    }));
+    function announce(message) {
+      toast.textContent = message;
+      toast.classList.add('show');
+      window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(() => toast.classList.remove('show'), 2800);
+    }
+    function updateCart() {
+      const count = cart.length;
+      bagCount.textContent = count;
+      cartCount.textContent = count;
+      bagButton.setAttribute('aria-label', `Open shopping bag, ${count} ${count === 1 ? 'item' : 'items'}`);
+      const subtotal = cart.reduce((sum, item) => sum + item.price, 0);
+      subtotalEl.textContent = `$${subtotal}`;
+      shippingNote.textContent = subtotal >= 150 ? 'Shipping is on us. A good choice.' : `You’re $${150 - subtotal} away from complimentary shipping.`;
+      shippingProgress.style.width = `${Math.min(100, subtotal / 150 * 100)}%`;
+      if (!count) {
+        cartItemsEl.innerHTML = '<p class="cart-empty">A little room for something good.</p>';
+        return;
+      }
+      cartItemsEl.innerHTML = cart.map((item, index) => `<article class="cart-item"><img src="${item.image}" alt=""><div><strong>${item.name}</strong><small>Size ${item.size}</small><br><button class="remove-item" type="button" data-remove="${index}">Remove</button></div><span class="cart-item-price">$${item.price}</span></article>`).join('');
+      cartItemsEl.querySelectorAll('[data-remove]').forEach(button => button.addEventListener('click', () => {
+        cart.splice(Number(button.dataset.remove), 1);
+        updateCart();
+      }));
+    }
+    document.getElementById('addToBag').addEventListener('click', () => {
+      if (!chosenSize) { sizeHint.textContent = 'Choose a size to continue.'; sizeButtons[0].focus(); return; }
+      cart.push({ ...currentProduct, size: chosenSize });
+      updateCart();
+      const addedName = currentProduct.name;
+      hideOverlay(sizeDialog);
+      announce(`${addedName}, size ${chosenSize}, added to your bag.`);
+    });
+    bagButton.addEventListener('click', () => showOverlay(cartBackdrop, cartClose, bagButton));
+    document.querySelectorAll('[data-close-dialog]').forEach(button => button.addEventListener('click', () => hideOverlay(sizeDialog)));
+    cartClose.addEventListener('click', () => hideOverlay(cartBackdrop));
+    sizeDialog.addEventListener('click', event => { if (event.target === sizeDialog) hideOverlay(sizeDialog); });
+    cartBackdrop.addEventListener('click', event => { if (event.target === cartBackdrop) hideOverlay(cartBackdrop); });
+    document.addEventListener('keydown', event => {
+      const activeOverlay = sizeDialog.classList.contains('open') ? sizeDialog : cartBackdrop.classList.contains('open') ? cartBackdrop : null;
+      if (!activeOverlay) return;
+      if (event.key === 'Escape') { hideOverlay(activeOverlay); return; }
+      if (event.key === 'Tab') {
+        const focusable = [...activeOverlay.querySelectorAll('button:not([disabled]), a[href]')].filter(el => el.offsetParent !== null);
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+      }
+    });
+    document.getElementById('checkoutButton').addEventListener('click', () => announce('This is a concept checkout. No order or payment is processed.'));
+
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches && !reduceMotion;
+    const hero = document.querySelector('.hero');
+    const storyImage = document.querySelector('.manifesto-image img');
+    let motionFrame = 0;
+    function updateScrollMotion() {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      document.documentElement.style.setProperty('--read-progress', scrollable > 0 ? window.scrollY / scrollable : 0);
+      if (storyImage && !reduceMotion) {
+        const rect = storyImage.parentElement.getBoundingClientRect();
+        const distance = (rect.top + rect.height / 2 - window.innerHeight / 2) / window.innerHeight;
+        storyImage.style.setProperty('--story-shift', `${Math.max(-18, Math.min(18, distance * -18))}px`);
+      }
+    }
+    window.addEventListener('scroll', () => {
+      if (motionFrame) return;
+      motionFrame = window.requestAnimationFrame(() => { updateScrollMotion(); motionFrame = 0; });
+    }, { passive: true });
+    updateScrollMotion();
+
+    if (finePointer) {
+      let pointerPosition = { x: 0, y: 0 };
+      let pointerFrame = 0;
+      window.addEventListener('pointermove', event => {
+        pointerPosition = { x: event.clientX, y: event.clientY };
+        if (pointerFrame) return;
+        pointerFrame = window.requestAnimationFrame(() => {
+          pointerFrame = 0;
+          const bounds = hero.getBoundingClientRect();
+          const { x: clientX, y: clientY } = pointerPosition;
+          if (clientX >= bounds.left && clientX <= bounds.right && clientY >= bounds.top && clientY <= bounds.bottom) {
+            const x = (clientX - bounds.left) / bounds.width - .5;
+            const y = (clientY - bounds.top) / bounds.height - .5;
+            hero.style.setProperty('--hero-x', `${x * -13}px`);
+            hero.style.setProperty('--hero-y', `${y * -9}px`);
+            hero.style.setProperty('--copy-x', `${x * 6}px`);
+            hero.style.setProperty('--copy-y', `${y * 4}px`);
+            hero.style.setProperty('--spot-x', `${(x + .5) * 100}%`);
+            hero.style.setProperty('--spot-y', `${(y + .5) * 100}%`);
+          }
+        });
+      }, { passive: true });
+      hero.addEventListener('pointerleave', () => {
+        if (pointerFrame) window.cancelAnimationFrame(pointerFrame);
+        pointerFrame = 0;
+        ['--hero-x','--hero-y','--copy-x','--copy-y','--spot-x','--spot-y'].forEach(name => hero.style.removeProperty(name));
+      });
+      document.querySelectorAll('[data-magnetic]').forEach(button => {
+        button.addEventListener('pointermove', event => {
+          const rect = button.getBoundingClientRect();
+          const x = (event.clientX - rect.left - rect.width / 2) * .12;
+          const y = (event.clientY - rect.top - rect.height / 2) * .16;
+          button.style.setProperty('--mag-x', `${Math.max(-5, Math.min(5, x))}px`);
+          button.style.setProperty('--mag-y', `${Math.max(-4, Math.min(4, y))}px`);
+        });
+        button.addEventListener('pointerleave', () => {
+          button.style.setProperty('--mag-x', '0px');
+          button.style.setProperty('--mag-y', '0px');
+        });
+      });
+      document.querySelectorAll('.product-card').forEach(card => {
+        const imageWrap = card.querySelector('.product-image-wrap');
+        let cardPointer = { x: 0, y: 0 };
+        let cardFrame = 0;
+        card.addEventListener('pointermove', event => {
+          cardPointer = { x: event.clientX, y: event.clientY };
+          if (cardFrame) return;
+          cardFrame = window.requestAnimationFrame(() => {
+            cardFrame = 0;
+            const rect = imageWrap.getBoundingClientRect();
+            const x = (cardPointer.x - rect.left) / rect.width;
+            const y = (cardPointer.y - rect.top) / rect.height;
+            imageWrap.style.setProperty('--tilt-x', `${(x - .5) * 3}deg`);
+            imageWrap.style.setProperty('--tilt-y', `${(.5 - y) * 3}deg`);
+            imageWrap.style.setProperty('--photo-x', `${x * 100}%`);
+            imageWrap.style.setProperty('--photo-y', `${y * 100}%`);
+          });
+        });
+        card.addEventListener('pointerleave', () => {
+          if (cardFrame) window.cancelAnimationFrame(cardFrame);
+          cardFrame = 0;
+          ['--tilt-x','--tilt-y'].forEach(name => imageWrap.style.setProperty(name, '0deg'));
+          imageWrap.style.setProperty('--photo-x', '50%');
+          imageWrap.style.setProperty('--photo-y', '50%');
+        });
+      });
+    }
+    updateCart();
+  </script>
+</body>
+</html>
+
